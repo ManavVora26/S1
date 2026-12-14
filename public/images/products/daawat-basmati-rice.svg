@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 340" width="400" height="340" role="img" aria-label="Daawat Basmati">
+  <rect width="400" height="340" fill="#DCFCE7"/>
+  <circle cx="200" cy="175" r="118" fill="#FFFFFF" fill-opacity="0.65"/>
+  
+          <path d="M140 86 L260 86 L270 264 C270 272 264 276 256 276 L144 276 C136 276 130 272 130 264 Z" rx="14" fill="#FFFFFF" stroke="#16A34A" stroke-width="4"/>
+          <rect x="148" y="102" width="104" height="12" rx="6" fill="#16A34A" fill-opacity="0.25"/>
+          <rect x="150" y="132" width="100" height="92" rx="10" fill="#16A34A" fill-opacity="0.12"/>
+        
+  <text x="200" y="176" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#101828">Daawat Basmati</text>
+  <text x="200" y="196" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#16A34A">Rozana Gold</text>
+  <rect x="162" y="290" width="76" height="24" rx="12" fill="#101828"/>
+  <text x="200" y="306" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">1 kg</text>
+</svg>

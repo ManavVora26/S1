@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 340" width="400" height="340" role="img" aria-label="Apsara Platinum">
+  <rect width="400" height="340" fill="#FEE2E2"/>
+  <circle cx="200" cy="175" r="118" fill="#FFFFFF" fill-opacity="0.65"/>
+  
+      <rect x="132" y="88" width="136" height="182" rx="14" fill="#FFFFFF" stroke="#DC2626" stroke-width="4"/>
+      <rect x="150" y="116" width="100" height="84" rx="8" fill="#DC2626" fill-opacity="0.14"/>
+    
+  <text x="200" y="176" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#101828">Apsara Platinum</text>
+  <text x="200" y="196" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#DC2626">Extra Dark</text>
+  <rect x="162" y="290" width="76" height="24" rx="12" fill="#101828"/>
+  <text x="200" y="306" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" fill="#FFFFFF">10 Pencils</text>
+</svg>

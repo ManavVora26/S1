@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+:root {
+  --gv-primary: #101828;
+  --gv-secondary: #1d2939;
+  --gv-white: #ffffff;
+  --gv-accent: #38bdf8;
+  --gv-bg: #f8fafc;
+  --gv-border: #eaecf0;
+  --gv-muted: #667085;
+  --gv-success: #12b76a;
+  --gv-warning: #f79009;
+  --gv-danger: #f04438;
+}
+
+@theme inline {
+  --color-background: var(--gv-bg);
+  --color-foreground: var(--gv-primary);
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-manrope), var(--font-inter), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--gv-bg);
+  color: var(--gv-primary);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-manrope), var(--font-inter), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+/* Native <dialog> modal scroll containment per Modern Web Guidance */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+}
+
+dialog::backdrop {
+  background-color: rgba(16, 24, 40, 0.55);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+/* Responsive table wrapper */
+.gv-table-region {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

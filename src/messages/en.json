@@ -1,0 +1,69 @@
+{
+  "brand": {
+    "name": "Gen-Vyapar",
+    "tagline": "Your neighbourhood. Your shops. One network.",
+    "demoBadge": "Pilot Demo • Surendranagar, Gujarat"
+  },
+  "nav": {
+    "home": "Home",
+    "howItWorks": "How it works",
+    "forCustomers": "For customers",
+    "forShopkeepers": "For shopkeepers",
+    "forDelivery": "For delivery partners",
+    "aboutUs": "About us",
+    "login": "Login",
+    "getStarted": "Get started",
+    "startDemo": "Start Product Demo",
+    "marketplace": "Marketplace",
+    "shops": "Shops",
+    "cart": "Cart",
+    "orders": "Orders",
+    "profile": "Profile",
+    "addresses": "Addresses",
+    "logout": "Log out"
+  },
+  "landing": {
+    "heroTitle": "Your neighbourhood. Your shops. One network.",
+    "heroSubtitle": "Discover local businesses, shop from your favourite stores and get your orders delivered — all through one connected platform.",
+    "primaryCta": "Explore Local Shops",
+    "secondaryCta": "Bring Your Shop Online",
+    "howItWorksTitle": "How the network works",
+    "step1Title": "Discover local shops",
+    "step1Desc": "Browse trusted neighbourhood stores in your area with live inventory and transparent pricing.",
+    "step2Title": "Order your favourite products",
+    "step2Desc": "Add essentials to your cart and choose immediate dispatch or a convenient scheduled slot.",
+    "step3Title": "Receive your order",
+    "step3Desc": "Your local shopkeeper packs it and a nearby delivery partner delivers it with verified handoff."
+  },
+  "customer": {
+    "searchPlaceholder": "Search groceries, snacks, stationery or shops...",
+    "deliveringTo": "Delivering to",
+    "categories": "Browse Categories",
+    "nearbyShops": "Nearby Shops",
+    "popularProducts": "Popular Products",
+    "recommendedProducts": "Recommended for You",
+    "addToCart": "Add to cart",
+    "outOfStock": "Out of stock",
+    "inStock": "In stock",
+    "lowStock": "Only a few left",
+    "checkout": "Proceed to checkout",
+    "continueShopping": "Continue shopping",
+    "emptyCart": "Your cart is empty",
+    "emptyCartDesc": "Explore Neighbourhood Demo Store and add fresh essentials to get started.",
+    "immediateDelivery": "Immediate Delivery",
+    "scheduledDelivery": "Scheduled Delivery",
+    "placeOrder": "Place Order"
+  },
+  "orderStatuses": {
+    "PENDING": "Order Placed",
+    "ACCEPTED": "Merchant Accepted",
+    "REJECTED": "Rejected by Shop",
+    "PREPARING": "Preparing Order",
+    "READY_FOR_PICKUP": "Ready for Pickup",
+    "DELIVERY_ASSIGNED": "Delivery Partner Assigned",
+    "PICKED_UP": "Picked Up",
+    "OUT_FOR_DELIVERY": "Out for Delivery",
+    "DELIVERED": "Delivered",
+    "CANCELLED": "Cancelled"
+  }
+}
