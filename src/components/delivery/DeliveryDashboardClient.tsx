@@ -271,7 +271,7 @@ export function DeliveryDashboardClient({
                     <p className="flex items-start gap-2">
                       <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#12B76A]" aria-hidden="true" />
                       <span>
-                        <strong>Drop:</strong> {order.addressSnapshot?.addressLine1}, {order.addressSnapshot?.city} ({order.addressSnapshot?.pincode})
+                        <strong>Drop area:</strong> {order.addressSnapshot?.city} ({order.addressSnapshot?.pincode}) — full address after you accept
                       </span>
                     </p>
                     <p className="text-[#667085]">

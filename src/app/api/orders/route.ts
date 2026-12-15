@@ -1,3 +1,4 @@
+import { intParam } from "@/lib/utils/query";
 import { NextRequest } from "next/server";
 import { requireApiUser } from "@/lib/auth/guards";
 import { prisma } from "@/lib/db/prisma";
@@ -8,8 +9,8 @@ import { createOrderFromCart } from "@/services/order.service";
 export async function GET(request: NextRequest) {
   try {
     const user = await requireApiUser(["CUSTOMER"]);
-    const page = Math.max(1, Number(request.nextUrl.searchParams.get("page") || "1"));
-    const limit = Math.min(30, Math.max(1, Number(request.nextUrl.searchParams.get("limit") || "15")));
+    const page = intParam(request.nextUrl.searchParams.get("page"), 1, 1, 100000);
+    const limit = intParam(request.nextUrl.searchParams.get("limit"), 15, 1, 30);
 
     const [orders, total] = await Promise.all([
       prisma.order.findMany({

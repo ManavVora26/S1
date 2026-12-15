@@ -7,28 +7,28 @@ export const DEMO_ACCOUNTS = [
     name: "Aarav Shah",
     email: "customer@demo.local",
     phone: "+919876543210",
-    passwordPlain: "Customer@123",
+    passwordPlain: process.env.SEED_PASSWORD_CUSTOMER || "Customer@123",
   },
   {
     role: "MERCHANT" as const,
     name: "Kiran Patel",
     email: "merchant@demo.local",
     phone: "+919876543211",
-    passwordPlain: "Merchant@123",
+    passwordPlain: process.env.SEED_PASSWORD_MERCHANT || "Merchant@123",
   },
   {
     role: "DELIVERY_PARTNER" as const,
     name: "Rakesh Parmar",
     email: "delivery@demo.local",
     phone: "+919876543212",
-    passwordPlain: "Delivery@123",
+    passwordPlain: process.env.SEED_PASSWORD_DELIVERY || "Delivery@123",
   },
   {
     role: "ADMIN" as const,
     name: "Meera Desai",
     email: "admin@demo.local",
     phone: "+919876543213",
-    passwordPlain: "Admin@123",
+    passwordPlain: process.env.SEED_PASSWORD_ADMIN || "Admin@123",
   },
 ];
 

@@ -53,7 +53,7 @@ export async function GET(
     const isMerchantOwner = user.role === "MERCHANT" && order.shop.merchant.userId === user.id;
     const isAssignedPartner =
       user.role === "DELIVERY_PARTNER" &&
-      (order.deliveryPartner?.userId === user.id || order.orderStatus === "READY_FOR_PICKUP");
+      order.deliveryPartner?.userId === user.id;
     const isAdmin = user.role === "ADMIN";
 
     if (!isCustomerOwner && !isMerchantOwner && !isAssignedPartner && !isAdmin) {

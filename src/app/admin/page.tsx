@@ -13,6 +13,7 @@ import { requirePageUser } from "@/lib/auth/guards";
 import { prisma } from "@/lib/db/prisma";
 import { AdminPortalShell } from "@/components/admin/AdminPortalShell";
 import { AdminResetButton } from "@/components/admin/AdminResetButton";
+import { isDemoMode } from "@/lib/config/demo";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { formatDateTimeIST, formatINR } from "@/lib/utils/format";
 
@@ -82,7 +83,7 @@ export default async function AdminDashboardPage() {
               Central governance, order oversight, and demo controls.
             </p>
           </div>
-          <AdminResetButton />
+          {isDemoMode() && <AdminResetButton />}
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

@@ -1,3 +1,4 @@
+import { intParam } from "@/lib/utils/query";
 import { NextRequest } from "next/server";
 import type { OrderStatus } from "@prisma/client";
 import { requireApiUser } from "@/lib/auth/guards";
@@ -12,8 +13,8 @@ export async function GET(request: NextRequest) {
 
     const status = request.nextUrl.searchParams.get("status")?.trim() as OrderStatus | undefined;
     const q = request.nextUrl.searchParams.get("q")?.trim();
-    const page = Math.max(1, Number(request.nextUrl.searchParams.get("page") || "1"));
-    const limit = Math.min(50, Math.max(1, Number(request.nextUrl.searchParams.get("limit") || "20")));
+    const page = intParam(request.nextUrl.searchParams.get("page"), 1, 1, 100000);
+    const limit = intParam(request.nextUrl.searchParams.get("limit"), 20, 1, 50);
 
     const where = {
       shopId: shop.id,

@@ -1,7 +1,8 @@
 import { requireApiUser } from "@/lib/auth/guards";
 import { prisma } from "@/lib/db/prisma";
 import { seedDemoDatabase } from "@/lib/db/seed-data";
-import { fail, ok } from "@/lib/http/response";
+import { AppError, fail, ok } from "@/lib/http/response";
+import { isDemoMode } from "@/lib/config/demo";
 import {
   SESSION_COOKIE_NAME,
   SESSION_MAX_AGE_SECONDS,
@@ -10,6 +11,9 @@ import {
 
 export async function POST() {
   try {
+    if (!isDemoMode()) {
+      throw new AppError("NOT_FOUND", "Not found.", 404);
+    }
     const admin = await requireApiUser(["ADMIN"]);
     const result = await seedDemoDatabase(prisma, admin.id);
 

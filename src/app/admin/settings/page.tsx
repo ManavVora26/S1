@@ -4,6 +4,7 @@ import { prisma } from "@/lib/db/prisma";
 import { AdminPortalShell } from "@/components/admin/AdminPortalShell";
 import { AdminSettingsClient } from "@/components/admin/AdminSettingsClient";
 import { AdminResetButton } from "@/components/admin/AdminResetButton";
+import { isDemoMode } from "@/lib/config/demo";
 
 export const dynamic = "force-dynamic";
 
@@ -48,7 +49,7 @@ export default async function AdminSettingsPage() {
               Restore all 4 demo accounts, 28 products, and sample orders while preserving platform configuration.
             </p>
           </div>
-          <AdminResetButton />
+          {isDemoMode() && <AdminResetButton />}
         </section>
       </div>
     </AdminPortalShell>

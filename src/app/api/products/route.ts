@@ -1,3 +1,4 @@
+import { intParam } from "@/lib/utils/query";
 import { NextRequest } from "next/server";
 import { prisma } from "@/lib/db/prisma";
 import { fail, ok } from "@/lib/http/response";
@@ -8,8 +9,8 @@ export async function GET(request: NextRequest) {
     const q = searchParams.get("q")?.trim();
     const category = searchParams.get("category")?.trim();
     const shopSlug = searchParams.get("shopSlug")?.trim();
-    const page = Math.max(1, Number(searchParams.get("page") || "1"));
-    const limit = Math.min(50, Math.max(1, Number(searchParams.get("limit") || "30")));
+    const page = intParam(searchParams.get("page"), 1, 1, 100000);
+    const limit = intParam(searchParams.get("limit"), 30, 1, 50);
 
     const where = {
       isActive: true,

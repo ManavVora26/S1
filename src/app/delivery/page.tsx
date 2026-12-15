@@ -3,6 +3,11 @@ import { requirePageUser } from "@/lib/auth/guards";
 import { prisma } from "@/lib/db/prisma";
 import { DeliveryPortalShell } from "@/components/delivery/DeliveryPortalShell";
 import { DeliveryDashboardClient } from "@/components/delivery/DeliveryDashboardClient";
+import {
+  availableOrderSelect,
+  availableOrderWhere,
+  toAvailableOrderView,
+} from "@/lib/delivery/available-orders";
 
 export const dynamic = "force-dynamic";
 
@@ -16,11 +21,8 @@ export default async function DeliveryDashboardPage() {
   const [availableOrders, activeOrder, completedDeliveries, unreadNotifications] =
     await Promise.all([
       prisma.order.findMany({
-        where: { orderStatus: "READY_FOR_PICKUP", deliveryPartnerId: null },
-        include: {
-          shop: { select: { name: true, address: true, city: true } },
-          items: { select: { id: true } },
-        },
+        where: availableOrderWhere,
+        select: availableOrderSelect,
         orderBy: { createdAt: "asc" },
       }),
       prisma.order.findFirst({
@@ -54,10 +56,7 @@ export default async function DeliveryDashboardPage() {
     >
       <DeliveryDashboardClient
         initialIsOnline={partner.isOnline}
-        initialAvailable={availableOrders.map((o) => ({
-          ...o,
-          addressSnapshot: (o.addressSnapshot ?? {}) as Record<string, string>,
-        }))}
+        initialAvailable={availableOrders.map(toAvailableOrderView)}
         initialActive={
           activeOrder
             ? {

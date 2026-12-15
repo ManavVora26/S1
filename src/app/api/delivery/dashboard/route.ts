@@ -1,6 +1,11 @@
 import { requireApiUser } from "@/lib/auth/guards";
 import { prisma } from "@/lib/db/prisma";
 import { AppError, fail, ok } from "@/lib/http/response";
+import {
+  availableOrderSelect,
+  availableOrderWhere,
+  toAvailableOrderView,
+} from "@/lib/delivery/available-orders";
 
 export async function GET() {
   try {
@@ -18,23 +23,8 @@ export async function GET() {
 
     const [availableOrders, activeDelivery, completedDeliveries] = await Promise.all([
       prisma.order.findMany({
-        where: {
-          orderStatus: "READY_FOR_PICKUP",
-          deliveryPartnerId: null,
-        },
-        include: {
-          shop: {
-            select: {
-              id: true,
-              name: true,
-              address: true,
-              city: true,
-              pincode: true,
-              phone: true,
-            },
-          },
-          items: { select: { id: true, productNameSnapshot: true, quantity: true } },
-        },
+        where: availableOrderWhere,
+        select: availableOrderSelect,
         orderBy: { createdAt: "asc" },
       }),
       prisma.order.findFirst({
@@ -83,7 +73,7 @@ export async function GET() {
 
     return ok({
       partner,
-      availableOrders: availableOrders.map((o) => ({ ...o, deliveryCode: undefined })),
+      availableOrders: availableOrders.map(toAvailableOrderView),
       activeDelivery: activeDelivery ? { ...activeDelivery, deliveryCode: undefined } : null,
       stats: {
         availableCount: availableOrders.length,
